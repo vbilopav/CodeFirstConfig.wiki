@@ -2,7 +2,7 @@
 
 Writing configurable code is boring, tedious and repeatable task. Why not just write your code first, sou you could have code completion and let someone else take care of configuring and type checking? `CodeFistConfig` lets you do just that...
 
-## Basic Example
+## Basic example
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
