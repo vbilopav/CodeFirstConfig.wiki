@@ -76,7 +76,8 @@ Public writable properties and fields in class `MyConfigurableModule` are config
     }
 
 
-Console.WriteLine(MyConfigurableModule.Config.Value1); //outputs "Configured1"
-Console.WriteLine(MyConfigurableModule.Config.Value2); //outputs "Configured2"
-Console.WriteLine(MyConfigurableModule.Config.Value3); //outputs "4"
+Console.WriteLine(FirstConfigurableModule.Config.Value1); //outputs "Configured1"
+Console.WriteLine(SecondConfigurableModule.Config.Value1); //outputs "Configured1"
+Console.WriteLine(FirstConfigurableModule.Config.Value2); //outputs "FirstConfigurableModule.Configured2"
+Console.WriteLine(SecondConfigurableModule.Config.Value2); //outputs "SecondConfigurableModule.Configured2"
 ```
