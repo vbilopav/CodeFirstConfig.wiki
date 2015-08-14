@@ -49,6 +49,8 @@ WriteLine(MyConfigurableModule.Config.Value6); //outputs "Enum2"
 
 Public writable properties and fields in class `MyConfigurableModule` are configured on first access of static property `MyConfigurableModule.Config`.
 
+Default values set in constructor are overriden by configuration.
+
 
 ## Naming conflict example
 
