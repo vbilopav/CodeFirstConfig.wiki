@@ -95,3 +95,39 @@ WriteLine(FirstConfigurableModule.Config.Value2); //outputs "FirstConfigurableMo
 WriteLine(SecondConfigurableModule.Config.Value2); //outputs "SecondConfigurableModule.Configured2"
 ```
 Both classes share two properties with same name: `Value1` and `Value2`. Property `Value1` is set from configuration to both classes with property `Value1` (defaults are overriden). Value `Configured2` from configuration key `Value2` is ignored since both classes have configuration keys with longer, more specific key names: `FirstConfigurableModule.Value2` and `SecondConfigurableModule.Value2`. Key names with longer, more specific names have higher priority. Key names can include full class name including full namespace.
+
+## Plain-Old-CLR-Object example
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>      
+  <appSettings>
+    <add key="Value1" value="Configured1" />
+    <add key="Value2" value="-2" />
+    <add key="Value3" value="null" />
+    <add key="Value4" value="19.5.1977" />
+    <add key="Value5" value="null" />
+    <add key="Value6" value="Enum2" />
+  </appSettings>
+</configuration>
+```
+```csharp    
+public class MyPocoConfigurableModule
+{
+    public string Value1 { get; set; }
+    public int Value2 { get; set; }
+    public int? Value3 { get; set; }
+    public DateTime Value4 { get; set; }
+    public DateTime? Value5 { get; set; }
+    public MyEnum Value6 { get; set; }       
+}
+
+public class MyConfigManager : ConfigManager<MyPocoConfigurableModule> { }
+...
+WriteLine(MyConfigManager.Config.Value1); //outputs "Configured1"
+WriteLine(MyConfigManager.Config.Value2); //outputs "-2"
+WriteLine(MyConfigManager.Config.Value3); //outputs "" (value is null)
+WriteLine(MyConfigManager.Config.Value4.ToString("s")); //outputs "1977-05-19T00:00:00"
+WriteLine(MyConfigManager.Config.Value5); //outputs "" (value is null)
+WriteLine(MyConfigManager.Config.Value6); //outputs "Enum2"
+```
