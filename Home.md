@@ -29,10 +29,10 @@ public class MyConfigurableModule : ConfigManager<MyConfigurableModule>
         this.Value3 = 3;
     }
 }
-
-Console.WriteLine(MyConfigurableModule.Config.Value1); //outputs "Configured1"
-Console.WriteLine(MyConfigurableModule.Config.Value2); //outputs "Configured2"
-Console.WriteLine(MyConfigurableModule.Config.Value3); //outputs "4"
+...
+WriteLine(MyConfigurableModule.Config.Value1); //outputs "Configured1"
+WriteLine(MyConfigurableModule.Config.Value2); //outputs "Configured2"
+WriteLine(MyConfigurableModule.Config.Value3); //outputs "4"
 ```
 
 ## Documentation table of contents
