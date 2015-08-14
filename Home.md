@@ -2,7 +2,7 @@
 
 ## Example
 
-`
+```csharp
 public class TestClass
         {
             public string Value1 { get; set; } = "MyValueFromCode1";
@@ -21,6 +21,6 @@ public class TestClass
             public TestComplexClass ComplexClassConfig { get; set; } //Field1 = "Field1CONFIG", Field2 = "Field2CONFIG" 
             public string[] StringArray { get; set; } //config1, config2
         }
-`
+```
 
 ## Documentation table of contents
