@@ -18,9 +18,9 @@ Writing configurable code is boring, tedious and repeatable task. Why not just w
 ```csharp
 public class MyConfigurableModule : ConfigManager<MyConfigurableModule>
 {
-    public string Value1 { get; set; };
-    public string Value2 { get; set; };
-    public int Value3 { get; set; };
+    public string Value1 { get; set; }
+    public string Value2 { get; set; }
+    public int Value3 { get; set; }
 
     public MyConfigurableModule()
     {
