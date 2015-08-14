@@ -2,7 +2,8 @@
 
 ## Example
 
-`public class TestClass
+`
+public class TestClass
         {
             public string Value1 { get; set; } = "MyValueFromCode1";
             public string Value2 { get; set; } = "MyValueFromCode2";
@@ -19,6 +20,7 @@
             public bool BoolValueConfig { get; set; } = true; //false           
             public TestComplexClass ComplexClassConfig { get; set; } //Field1 = "Field1CONFIG", Field2 = "Field2CONFIG" 
             public string[] StringArray { get; set; } //config1, config2
-        }`
+        }
+`
 
 ## Documentation table of contents
