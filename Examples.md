@@ -17,32 +17,34 @@
 ```
 
 ```csharp
-    public class MyConfigurableModule : ConfigManager<MyConfigurableModule>
+public enum MyEnum { Enum1, Enum2, Enum3 }
+
+public class MyConfigurableModule : ConfigManager<MyConfigurableModule>
+{
+    public string Value1 { get; set; }
+    public int Value2 { get; set; }
+    public int? Value3 { get; set; }
+    public DateTime Value4 { get; set; }
+    public DateTime? Value5 { get; set; }
+    public MyEnum Value6 { get; set; }
+
+    public MyConfigurableModule()
     {
-        public string Value1 { get; set; }
-        public int Value2 { get; set; }
-        public int? Value3 { get; set; }
-        public DateTime Value4 { get; set; }
-        public DateTime? Value5 { get; set; }
-        public MyEnum Value6 { get; set; }
-
-        public MyConfigurableModule()
-        {
-            this.Value1 = "Value1";
-            this.Value2 = 2;
-            this.Value3 = 3;
-            this.Value4 = DateTime.Now.AddYears(1);
-            this.Value5 = DateTime.Now.AddYears(10);
-            this.Value6 = MyEnum.Enum1;
-        }
+        this.Value1 = "Value1";
+        this.Value2 = 2;
+        this.Value3 = 3;
+        this.Value4 = DateTime.Now.AddYears(1);
+        this.Value5 = DateTime.Now.AddYears(10);
+        this.Value6 = MyEnum.Enum1;
     }
-
-Assert.AreEqual("Configured1", MyConfigurableModule.Config.Value1); //ok
-Assert.AreEqual(-2, MyConfigurableModule.Config.Value2); //ok
-Assert.AreEqual(null, MyConfigurableModule.Config.Value3); //ok
-Assert.AreEqual(new DateTime(1977, 5, 19), MyConfigurableModule.Config.Value4); //ok
-Assert.AreEqual(null, MyConfigurableModule.Config.Value5); //ok
-Assert.AreEqual(MyEnum.Enum2, MyConfigurableModule.Config.Value6); //ok
+}
+...
+WriteLine(MyConfigurableModule.Config.Value1); //outputs "Configured1"
+WriteLine(MyConfigurableModule.Config.Value2); //outputs "-2"
+WriteLine(MyConfigurableModule.Config.Value3); //outputs "" (value is null)
+WriteLine(MyConfigurableModule.Config.Value4.ToString("s")); //outputs "1977-05-19T00:00:00"
+WriteLine(MyConfigurableModule.Config.Value5); //outputs "" (value is null)
+WriteLine(MyConfigurableModule.Config.Value6); //outputs "Enum2"
 ```
 
 Public writable properties and fields in class `MyConfigurableModule` are configured on first access of static property `MyConfigurableModule.Config`.
@@ -61,35 +63,33 @@ Public writable properties and fields in class `MyConfigurableModule` are config
   </appSettings>
 </configuration>
 ```
-```csharp
-    
-    public class FirstConfigurableModule : ConfigManager<FirstConfigurableModule>
+```csharp    
+public class FirstConfigurableModule : ConfigManager<FirstConfigurableModule>
+{
+    public string Value1 { get; set; }
+    public string Value2 { get; set; }
+
+    public FirstConfigurableModule()
     {
-        public string Value1 { get; set; }
-        public string Value2 { get; set; }
-
-        public FirstConfigurableModule()
-        {
-            this.Value1 = "FirstConfigurableModule.Value1";
-            this.Value2 = "FirstConfigurableModule.Value2";
-        }
+        this.Value1 = "FirstConfigurableModule.Value1";
+        this.Value2 = "FirstConfigurableModule.Value2";
     }
+}
 
-    public class SecondConfigurableModule : ConfigManager<SecondConfigurableModule>
+public class SecondConfigurableModule : ConfigManager<SecondConfigurableModule>
+{
+    public string Value1 { get; set; }
+    public string Value2 { get; set; }
+
+    public SecondConfigurableModule()
     {
-        public string Value1 { get; set; }
-        public string Value2 { get; set; }
-
-        public SecondConfigurableModule()
-        {
-            this.Value1 = "SecondConfigurableModule.Value1";
-            this.Value2 = "SecondConfigurableModule.Value2";
-        }
+        this.Value1 = "SecondConfigurableModule.Value1";
+        this.Value2 = "SecondConfigurableModule.Value2";
     }
-
-
-Console.WriteLine(FirstConfigurableModule.Config.Value1); //outputs "Configured1"
-Console.WriteLine(SecondConfigurableModule.Config.Value1); //outputs "Configured1"
-Console.WriteLine(FirstConfigurableModule.Config.Value2); //outputs "FirstConfigurableModule.Configured2"
-Console.WriteLine(SecondConfigurableModule.Config.Value2); //outputs "SecondConfigurableModule.Configured2"
+}
+...
+WriteLine(FirstConfigurableModule.Config.Value1); //outputs "Configured1"
+WriteLine(SecondConfigurableModule.Config.Value1); //outputs "Configured1"
+WriteLine(FirstConfigurableModule.Config.Value2); //outputs "FirstConfigurableModule.Configured2"
+WriteLine(SecondConfigurableModule.Config.Value2); //outputs "SecondConfigurableModule.Configured2"
 ```
