@@ -95,3 +95,5 @@ WriteLine(SecondConfigurableModule.Config.Value1); //outputs "Configured1"
 WriteLine(FirstConfigurableModule.Config.Value2); //outputs "FirstConfigurableModule.Configured2"
 WriteLine(SecondConfigurableModule.Config.Value2); //outputs "SecondConfigurableModule.Configured2"
 ```
+
+Both classes share two properties with same name: `Value1` and `Value2`. Property `Value1` is set from configuration to both classes (defaults are overriden). Value `Configured2` from key `Value2` is ignored since both classes have config keys with longer, more specific keys: `FirstConfigurableModule.Value2` and `SecondConfigurableModule.Value2`. Key with longer, more specific names have priority. Key names can include full class name including full namespace.
