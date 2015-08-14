@@ -6,8 +6,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>      
   <appSettings>
-    <add key="SomeValue1" value="Configured1" />
-    <add key="SomeValue2" value="Configured2" />
+    <add key="Value1" value="Configured1" />
+    <add key="Value2" value="Configured2" />
     <add key="Value3" value="4" />
   </appSettings>
 </configuration>
