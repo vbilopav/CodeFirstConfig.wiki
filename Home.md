@@ -1,6 +1,6 @@
 # Home
 
-Writing configurable code is sometimes boring and tedious task. Why not just write your code first and let someone else take care of configuring? `CodeFistConfig` lets you do just that.
+Writing configurable code is boring, tedious and repeatable task. Why not just write your code first and let someone else take care of configuring? `CodeFistConfig` lets you do just that.
 
 ## Basic Example
 
