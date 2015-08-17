@@ -1,6 +1,6 @@
 # Home
 
-Writing configurable code is boring, tedious and repeatable task. 
+Writing configurable code is boring, tedious and repeatable task. You need to think about correct config keys, about parsing values, about type checking, and so on, and usually end up generating lumps of code which by no means prone to errors and exceptions. 
 
 Why not just write your code first, sou you could have code completion and let someone else take care of configuring and type checking? `CodeFistConfig` lets you do just that...
 
@@ -44,9 +44,7 @@ Sure you can. Just, insert one line into beginning of your application:
 ```csharp
 Configurator.Configure();
 ```
-
 or 
-
 ```csharp
 Configurator.ConfigureAsync();
 ```
