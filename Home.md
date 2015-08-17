@@ -2,10 +2,9 @@
 
 Writing configurable code is boring, tedious and repeatable task. You need to think about correct config keys, about parsing values, about type checking, and so on, and usually end up generating lumps of code which by no means prone to errors and exceptions. 
 
-Why not just write your code first, sou you could have code completion and let someone else take care of configuring and type checking? `CodeFistConfig` lets you do just that...
+Why not just write your code first, sou you could have code completion, default values, and let someone else take care of configuring and type checking? `CodeFistConfig` lets you do just that...
 
 ## Simple example
-
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>      
@@ -36,10 +35,9 @@ WriteLine(MyConfigurableModule.Config.Value1); //outputs "Configured1"
 WriteLine(MyConfigurableModule.Config.Value2); //outputs "Configured2"
 WriteLine(MyConfigurableModule.Config.Value3); //outputs "4"
 ```
-
 So, the whole idea is to just write code, don't worry about configuration files... but, but, but wait, solution may have hundred, if not thousands configurable values, how can I know what is configurable, and what is not? I cannot configure or reconfigure something if I even don't know that it can be configurend, now can I?
 
-Sure you can. Just, insert one line into beginning of your application:
+Sure you can. Just, insert one, single line to beginning of your application:
 
 ```csharp
 Configurator.Configure();
@@ -47,4 +45,14 @@ Configurator.Configure();
 or 
 ```csharp
 Configurator.ConfigureAsync();
+```
+
+New configuration file will be generated for you, with following values:
+
+```xml
+...
+<add key="WebExample.MyConfigurableModule.Value1" value="Configured1" />
+<add key="WebExample.MyConfigurableModule.Value2" value="Configured2" />
+<add key="WebExample.MyConfigurableModule.Value3" value="4" />
+...
 ```
