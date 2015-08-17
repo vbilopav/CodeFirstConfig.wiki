@@ -56,3 +56,11 @@ New configuration file will be generated for you, with following values:
 <add key="WebExample.MyConfigurableModule.Value3" value="4" />
 ...
 ```
+This file will include all of your configurable values in your application, as well as previous config keys from appSettings that you may have.
+
+Now, why stop there. You can start using this newly created file as your main appSettings config file by referencing it from you main configuration: 
+```xml
+...
+<appSettings configSource="CodeFirstAppSettings.config"></appSettings>
+...
+```
