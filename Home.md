@@ -1,8 +1,10 @@
 # Home
 
-Writing configurable code is boring, tedious and repeatable task. Why not just write your code first, sou you could have code completion and let someone else take care of configuring and type checking? `CodeFistConfig` lets you do just that...
+Writing configurable code is boring, tedious and repeatable task. 
 
-## Basic example
+Why not just write your code first, sou you could have code completion and let someone else take care of configuring and type checking? `CodeFistConfig` lets you do just that...
+
+## Simple example
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -35,4 +37,16 @@ WriteLine(MyConfigurableModule.Config.Value2); //outputs "Configured2"
 WriteLine(MyConfigurableModule.Config.Value3); //outputs "4"
 ```
 
-## Documentation table of contents
+So, the whole idea is to just write code, don't worry about configuration files... but, but, but wait, solution may have hundred, if not thousands configurable values, how can I know what is configurable, and what is not? I cannot configure or reconfigure something if I even don't know that it can be configurend, now can I?
+
+Sure you can. Just, insert one line into beginning of your application:
+
+```csharp
+Configurator.Configure();
+```
+
+or 
+
+```csharp
+Configurator.ConfigureAsync();
+```
