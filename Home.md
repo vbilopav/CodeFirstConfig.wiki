@@ -6,9 +6,23 @@ Welcome to the CodeFirstConfig wiki!
 
 [[b. Config usages examples|b. Config usages examples]]
 
+  * [[Composit config|b. Config usages examples#composit-config]]
+
+  * [[POCO config|b. Config usages examples#poco-config]]
+
+  * [[Configurable classes and eager configuration|b. Config usages examples#configurable-classes-and-eager-configuration]]
+
 [[c. Enums, flags and complex class examples|c. Enums, flags and complex class examples]]
 
+  * [[Enums|c. Enums, flags and complex class examples#enums]]
+
+  * [[Flags|c. Enums, flags and complex class examples#flags]]
+
+  * [[Complex types|c. Enums, flags and complex class examples#complex-types]]
+
 [[d. Eager configuration|d. Eager configuration]]
+
+  * [[Default configuration setting|. Eager configuration#default-configuration-setting]]
 
 [[e. Creating configuration file|e. Creating configuration file]]
 
