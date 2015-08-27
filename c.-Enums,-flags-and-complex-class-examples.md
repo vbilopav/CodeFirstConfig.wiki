@@ -1,3 +1,5 @@
+### Enums
+
 `CodeFirstConfig` also supports `Enum` types, for example:
 
 ```csharp
@@ -33,6 +35,9 @@ Assert.AreEqual(null, MyConfigurableEnumModule.Config.Value2);
 Assert.AreEqual(MyEnum.Enum1, MyConfigurableEnumModule.Config.Value3);
 ```
 
+[[see unit test for this example|https://github.com/vbilopav/CodeFirstConfig/blob/master/CodeFirstConfig.Tests/_EnumsAndFlagsExample-ExamplesWikiPage.cs]]
+
+### Flags
 Flags are also supported:
 ```csharp
 [Flags]
@@ -67,6 +72,10 @@ Assert.AreEqual(MyFlags.Flag2 | MyFlags.Flag3, MyConfigurableEnumModule.Config.V
 Assert.AreEqual(null, MyConfigurableEnumModule.Config.Value5);
 Assert.AreEqual(MyFlags.Flag1 | MyFlags.Flag2 | MyFlags.Flag3, MyConfigurableEnumModule.Config.Value6);
 ```
+
+[[see unit test for this example|https://github.com/vbilopav/CodeFirstConfig/blob/master/CodeFirstConfig.Tests/_EnumsAndFlagsExample-ExamplesWikiPage.cs]]
+
+### Complex types
 
 `CodeFirstConfig` also supports any other complex type. Deseralization is achieved using json deserialization. 
 Example :
@@ -154,3 +163,5 @@ Assert.AreEqual("value3", c.ComplexClassEnumerable.ElementAt(2).Value1);
 Assert.AreEqual(3, c.ComplexClassEnumerable.ElementAt(2).Value2);
 Assert.AreEqual(true, c.ComplexClassEnumerable.ElementAt(2).Value3);
 ```
+
+[[see unit test for this example|https://github.com/vbilopav/CodeFirstConfig/blob/master/CodeFirstConfig.Tests/_EnumsAndFlagsExample-ExamplesWikiPage.cs]]
