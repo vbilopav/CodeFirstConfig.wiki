@@ -122,3 +122,5 @@ public class PocoConfigManager : ConfigManager<PocoConfigModule> { }
 ```csharp
 PocoConfigManager.Config
 ```
+
+[[see unit test for this example|https://github.com/vbilopav/CodeFirstConfig/blob/master/CodeFirstConfig.Tests/_CompositConfigExample-ExamplesWikiPage.cs]]
