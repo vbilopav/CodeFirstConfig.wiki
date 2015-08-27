@@ -125,3 +125,4 @@ This example shows usage of only few primitive types, `CodeFirstConfig` supports
 
 
 
+[see unit test for this example](CodeFirstConfig/CodeFirstConfig.Tests/_BasicExample-ExamplesWikiPage.cs)
