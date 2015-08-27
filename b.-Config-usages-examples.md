@@ -3,6 +3,8 @@ Basic example demonstrates `CodeFirstConfig` usage via class inheritance.
 However, it is simply enough to access `ConfigManager<ConfigurableClass>.Config` static property. 
 This of course, allows different class designs.
 
+### Composit config 
+
 For example, composit config design in classic c# style :
 ```csharp
 public class CompositConfigModuleCs5
@@ -36,9 +38,13 @@ public class CompositConfigModuleCs6
 }
 
 ```
+
+### POCO config 
+
 Or, simply use direct access (bit or more typing) `ConfigManager<CompositConfigModuleCs6>.Config` for example above, 
 so that you can have clean Plain-Old-Common language runtime-Object (POCO) class 
 (or DTO as some refer like to refer - Data-Transfer-Object) completely uncoupled. 
+
 Example of POCO class in c# 6.0 style :
 ```csharp
 public class CompositConfigModuleCs6
@@ -58,6 +64,8 @@ ConfigManager<CompositConfigModuleCs6>.Config;
 
 Good ... but ... this kind of usage will enforce lazy configuration behavior. 
 That means that whole configurable object will be configured once - on its very first usage.
+
+## Configurable classes and eager configuration
 
 `CodeFirstConfig` supports eager configuration. 
 Thats means that all of your configurable objects in your solution can be configured at the same time, 
